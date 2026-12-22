@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Navigator — Offline-First European EV Navigation</title>
+  <meta name="description" content="Offline-first Android & Android Auto EV navigation with real elevation grade, live kW estimate, charging cost intelligence, and weekly Europe charger bundles." />
+  <style>
+    :root {
+      --bg: #121722;
+      --surface: #1a2232;
+      --surface-elevated: #232d42;
+      --border: #33415c;
+      --text: #f8fafc;
+      --muted: #9fb0ca;
+      --blue: #3b82f6;
+      --blue-dark: #1d4ed8;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-elevated: #eceff4;
+        --border: #d2dae5;
+        --text: #0f172a;
+        --muted: #52627a;
+        --blue: #1b76ff;
+        --blue-dark: #0d47a1;
+        --green: #059669;
+        --amber: #d97706;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: color-mix(in srgb, var(--blue) 16%, transparent);
+      color: var(--blue);
+      border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin-bottom: 12px; }
+    header p { color: var(--muted); font-size: 17px; max-width: 640px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-elevated);
+    }
+    .btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .card h2 { font-size: 16px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .code-box h2 { font-size: 16px; margin-bottom: 8px; }
+    code {
+      display: block;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      word-break: break-all;
+      color: var(--blue);
+    }
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">Android &amp; Android Auto</span>
+      <h1>EV Navigator</h1>
+      <p>Offline-first European EV route, elevation, and charging-cost navigation — built with MapLibre, OpenFreeMap, and weekly OpenStreetMap charger bundles.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/davidsabo96/ev-navigator-data/releases/tag/chargers-europe-latest">Latest Europe Charger Bundle</a>
+        <a class="btn" href="./privacy.html">Privacy Policy</a>
+        <a class="btn" href="https://github.com/davidsabo96/ev-navigator-data">Data Repository</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Mapbox-Style 3D Navigation</h2>
+        <p>Day, Dawn, Dusk, and Night lighting presets that adapt automatically to local sunrise and sunset via offline solar calculation, with extruded 3D buildings and zero map API keys.</p>
+      </article>
+      <article class="card">
+        <h2>Live Grade &amp; kW Telemetry</h2>
+        <p>Combines phone barometer, GPS altitude/speed, route DEM elevation, and optional Bluetooth ELM327 OBD-II adapters to estimate real-time climb draw (+kW) and regen (-kW).</p>
+      </article>
+      <article class="card">
+        <h2>Offline Europe Chargers</h2>
+        <p>Weekly refreshed gzipped OpenStreetMap (+ optional Open Charge Map) database imported directly into Room/SQLite so driving and searching work without constant API calls.</p>
+      </article>
+      <article class="card">
+        <h2>Transparent Pricing &amp; Wallet</h2>
+        <p>Manage personal charging providers and rates locally with honest reliability badges (Verified, Recent, Community, Estimated). No account passwords or card numbers are ever stored.</p>
+      </article>
+    </section>
+
+    <section class="code-box">
+      <h2>Public Bundle Manifest URL</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:10px;">Paste this URL in EV Navigator under Offline Maps to download or update all European EV chargers:</p>
+      <code>https://github.com/davidsabo96/ev-navigator-data/releases/download/chargers-europe-latest/manifest.json</code>
+    </section>
+
+    <footer>
+      <span>© OpenStreetMap contributors, ODbL · Open Charge Map (CC BY 4.0) · OpenFreeMap</span>
+      <span><a href="./privacy.html">Privacy Policy</a> · <a href="./LICENSE-DATA.md">Data License</a></span>
+    </footer>
+  </main>
+</body>
+</html>
