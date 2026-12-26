@@ -86,7 +86,7 @@ jobs:
           print("")
           for p in m["providers"]:
               kb = p["sizeBytes"] / 1024.0
-              print(f"- {p[\"displayName\"]} ({p[\"id\"]}): {p[\"stationCount\"]:,} stations ({p[\"pricedStationCount\"]:,} priced), {kb:.1f} KB")
+              print("- {} ({}): {:,} stations ({:,} priced), {:.1f} KB".format(p["displayName"], p["id"], p["stationCount"], p["pricedStationCount"], kb))
           ')"
           ASSETS="dist/providers/providers-manifest.json dist/providers/provider-*.json.gz"
           if gh release view "$RELEASE_TAG" --repo "$DATA_RELEASE_REPO" > /dev/null 2>&1; then
