@@ -1,0 +1,102 @@
+name: Build & Publish EV Provider Packs
+
+on:
+  schedule:
+    # Daily 04:00 UTC refresh of all provider packs
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      provider_id:
+        description: 'Optional single provider ID to rebuild (empty = all providers)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  pack-providers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATA_RELEASE_REPO: ${{ vars.DATA_RELEASE_REPO || 'davidsabo96/ev-navigator-data' }}
+      RELEASE_TAG: providers-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build and validate provider packs
+        env:
+          PROVIDER_FILTER: ${{ github.event.inputs.provider_id || '' }}
+          GH_TOKEN: ${{ secrets.DATA_RELEASE_TOKEN || github.token }}
+        shell: bash
+        run: |
+          PROVIDERS_DIR="./providers"
+          if [ ! -d "$PROVIDERS_DIR" ]; then
+            echo "No local ./providers directory found — skipping build."
+            exit 0
+          fi
+
+          mkdir -p ./dist/providers
+          gh release download "$RELEASE_TAG" --repo "$DATA_RELEASE_REPO" \
+            --pattern "provider-*.json.gz" --pattern "providers-manifest.json" --dir ./dist/providers || true
+
+          python3 backend/scripts/build_provider_packs.py \
+            --providers-dir "$PROVIDERS_DIR" \
+            --provider-id "$PROVIDER_FILTER" \
+            --out ./dist/providers \
+            --release-repo "$DATA_RELEASE_REPO" \
+            --release-tag "$RELEASE_TAG"
+          ls -lh ./dist/providers
+
+      - name: Upload workflow artifact
+        if: hashFiles('dist/providers/providers-manifest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ev-provider-packs
+          path: dist/providers/
+          retention-days: 14
+
+      - name: Publish rolling providers-latest GitHub Release
+        if: hashFiles('dist/providers/providers-manifest.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.DATA_RELEASE_TOKEN || github.token }}
+          HAS_CUSTOM_TOKEN: ${{ secrets.DATA_RELEASE_TOKEN != '' }}
+          DATA_RELEASE_REPO: ${{ vars.DATA_RELEASE_REPO || 'davidsabo96/ev-navigator-data' }}
+          RELEASE_TAG: providers-latest
+        shell: bash
+        run: |
+          if [ "$DATA_RELEASE_REPO" != "${{ github.repository }}" ] && [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
+            echo "::error::DATA_RELEASE_REPO points to '$DATA_RELEASE_REPO'; add DATA_RELEASE_TOKEN secret with Contents Read/Write."
+            exit 1
+          fi
+          TITLE="EV Navigator Provider Packs (Direct Feeds & Tariffs)"
+          NOTES="$(python3 -c '
+          import json
+          m = json.load(open("dist/providers/providers-manifest.json", encoding="utf-8"))
+          print("Updated:", m["generatedAt"])
+          print("Providers:", len(m["providers"]))
+          print("Total stations:", format(m["totalStations"], ","))
+          print("")
+          for p in m["providers"]:
+              kb = p["sizeBytes"] / 1024.0
+              print(f"- {p[\"displayName\"]} ({p[\"id\"]}): {p[\"stationCount\"]:,} stations ({p[\"pricedStationCount\"]:,} priced), {kb:.1f} KB")
+          ')"
+          ASSETS="dist/providers/providers-manifest.json dist/providers/provider-*.json.gz"
+          if gh release view "$RELEASE_TAG" --repo "$DATA_RELEASE_REPO" > /dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" $ASSETS --clobber --repo "$DATA_RELEASE_REPO"
+            gh release edit "$RELEASE_TAG" --title "$TITLE" --notes "$NOTES" --repo "$DATA_RELEASE_REPO"
+          else
+            gh release create "$RELEASE_TAG" $ASSETS \
+              --repo "$DATA_RELEASE_REPO" --title "$TITLE" --notes "$NOTES"
+          fi
+          {
+            echo "### Provider Packs Published"
+            echo "Manifest URL: \`https://github.com/${DATA_RELEASE_REPO}/releases/download/${RELEASE_TAG}/providers-manifest.json\`"
+          } >> "$GITHUB_STEP_SUMMARY"
