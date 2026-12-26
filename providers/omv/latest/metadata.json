@@ -1,0 +1,19 @@
+{
+  "provider": "omv",
+  "display_name": "OMV eMotion",
+  "country": [
+    "SK"
+  ],
+  "source_type": "direct_pricing_from_website",
+  "source_urls": [
+    "https://www.omv.sk/sk/mobilita/omv-emotion/cennik-omv-emotion"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "OMV_eMotion_programs"
+  ],
+  "station_count": 149,
+  "connector_count": 329,
+  "last_updated_utc": "2026-12-25T21:52:20.043880+00:00",
+  "schema_version": 1
+}

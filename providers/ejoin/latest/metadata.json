@@ -1,0 +1,20 @@
+{
+  "provider": "ejoin",
+  "display_name": "ejoin GO",
+  "country": [
+    "SK"
+  ],
+  "source_type": "nearcharger_scraping + ejoin_cennik",
+  "source_urls": [
+    "https://nearcharger.sk/mapa-test/prevadzkovatel/ejoin/",
+    "https://ejoin.eu/siet-nabijacich-stanic/"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "ejoin_GO_direct"
+  ],
+  "station_count": 332,
+  "connector_count": 874,
+  "last_updated_utc": "2026-12-25T23:10:59.837017+00:00",
+  "schema_version": 1
+}

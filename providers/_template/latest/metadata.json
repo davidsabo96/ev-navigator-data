@@ -1,0 +1,13 @@
+{
+  "provider": "CHANGE_ME",
+  "display_name": "CHANGE_ME",
+  "country": [],
+  "source_type": "api|ocpi|scraping|pdf",
+  "source_urls": [],
+  "currency": "EUR",
+  "pricing_models": [],
+  "station_count": 0,
+  "connector_count": 0,
+  "last_updated_utc": null,
+  "schema_version": 1
+}

@@ -1,0 +1,32 @@
+{
+  "provider": "mol",
+  "display_name": "MOL Plugee (MOL + Slovnaft)",
+  "country": [
+    "CZ",
+    "DE",
+    "HR",
+    "HU",
+    "RO",
+    "SI",
+    "SK"
+  ],
+  "source_type": "molplugee_api + ecb_rates",
+  "source_urls": [
+    "https://molplugee.hu/en/evmap",
+    "https://account.molplugee.eu/stationFacade/findSitesInBounds",
+    "https://account.molplugee.eu/stationFacade/findStationById"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "MOL_Plugee_direct"
+  ],
+  "exchange_rates_ecb": {
+    "CZK": 24.493,
+    "HUF": 365.58,
+    "RON": 5.3489
+  },
+  "station_count": 853,
+  "connector_count": 1200,
+  "last_updated_utc": "2026-12-25T23:03:53.807183+00:00",
+  "schema_version": 1
+}

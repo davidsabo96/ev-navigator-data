@@ -1,0 +1,53 @@
+{
+  "provider": "ionity",
+  "display_name": "IONITY",
+  "country": [
+    "AT",
+    "BE",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LV",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "source_type": "ionity_mapdata + ecb_rates",
+  "source_urls": [
+    "https://wf-assets.com/ionity/mapdata.json"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "IONITY_direct_EU"
+  ],
+  "exchange_rates_ecb": {
+    "CZK": 24.493,
+    "PLN": 4.4243,
+    "HUF": 365.58,
+    "DKK": 7.4748,
+    "SEK": 11.238,
+    "NOK": 10.664,
+    "CHF": 0.9249,
+    "GBP": 0.83718,
+    "RON": 5.3489
+  },
+  "station_count": 938,
+  "connector_count": 7803,
+  "last_updated_utc": "2026-12-25T22:44:20.168596+00:00",
+  "schema_version": 1
+}

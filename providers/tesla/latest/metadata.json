@@ -1,0 +1,15 @@
+{
+  "provider": "tesla",
+  "display_name": "Tesla Supercharger",
+  "country": [
+    "SK"
+  ],
+  "source_type": "supercharge.info",
+  "source_urls": [
+    "https://supercharge.info/service/supercharge/allSites"
+  ],
+  "connector_count": 18,
+  "station_count": 12,
+  "last_updated_utc": "2026-12-25T21:48:08Z",
+  "schema_version": 1
+}

@@ -1,0 +1,25 @@
+{
+  "provider": "chargego",
+  "display_name": "Charge&GO (RS, MK)",
+  "country": [
+    "MK",
+    "RS"
+  ],
+  "source_type": "chargego_web_client",
+  "source_urls": [
+    "https://client.chargego.rs/map",
+    "https://client.chargego.rs/api/public/locations/location-info/{id}"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "Charge&GO_per_minute"
+  ],
+  "exchange_rate": {
+    "rsd_per_eur": 117.848405,
+    "source": "OPEN_ER_API"
+  },
+  "station_count": 60,
+  "connector_count": 123,
+  "last_updated_utc": "2026-12-26T00:21:23.303116+00:00",
+  "schema_version": 1
+}

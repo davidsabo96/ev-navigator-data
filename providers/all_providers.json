@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "providers": [
+    {
+      "id": "zse",
+      "path": "providers/zse/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "agevolt",
+      "path": "providers/agevolt/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "greenway",
+      "path": "providers/greenway/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "tesla",
+      "path": "providers/tesla/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "teapont",
+      "path": "providers/teapont/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "eon",
+      "path": "providers/eon/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "omv",
+      "path": "providers/omv/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "lidl",
+      "path": "providers/lidl/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "cez",
+      "path": "providers/cez/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "pre",
+      "path": "providers/pre/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "ionity",
+      "path": "providers/ionity/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "mol",
+      "path": "providers/mol/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "ejoin",
+      "path": "providers/ejoin/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "shell",
+      "path": "providers/shell/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    },
+    {
+      "id": "chargego",
+      "path": "providers/chargego/latest/",
+      "files": {
+        "connectors_csv": "connectors_unified.csv",
+        "connectors_json": "connectors_unified.json",
+        "metadata": "metadata.json"
+      }
+    }
+  ]
+}

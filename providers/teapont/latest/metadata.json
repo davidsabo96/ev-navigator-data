@@ -1,0 +1,16 @@
+{
+  "provider": "teapont",
+  "display_name": "Teapont",
+  "country": [
+    "HU",
+    "SK"
+  ],
+  "source_type": "google_mymaps_kml",
+  "source_urls": [
+    "https://www.google.com/maps/d/kml?mid=1YTS84RwQxOZhhF_iIKhrjOCJsHf9rBfs&forcekml=1"
+  ],
+  "connector_count": 160,
+  "station_count": 160,
+  "last_updated_utc": "2026-12-25T21:48:08Z",
+  "schema_version": 1
+}

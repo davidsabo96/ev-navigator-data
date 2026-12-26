@@ -1,0 +1,24 @@
+{
+  "provider": "cez",
+  "display_name": "ČEZ (futurego)",
+  "country": [
+    "SK"
+  ],
+  "source_type": "greenway_locations + cez_futurego_CZ_pricing",
+  "source_urls": [
+    "https://futurego.cz/cs/verejne-dobijeni/cenik",
+    "https://api.greenway.sk/api/location/{id}"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "CEZ_futurego_CZ_pricing"
+  ],
+  "exchange_rate": {
+    "czk_per_eur": 24.493,
+    "source": "NBS_XML"
+  },
+  "station_count": 96,
+  "connector_count": 176,
+  "last_updated_utc": "2026-12-25T22:17:01.125804+00:00",
+  "schema_version": 1
+}

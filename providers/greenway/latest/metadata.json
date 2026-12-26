@@ -1,0 +1,16 @@
+{
+  "provider": "greenway",
+  "display_name": "GreenWay",
+  "country": [
+    "SK"
+  ],
+  "source_type": "api",
+  "source_urls": [
+    "https://api.greenway.sk/api/map/clusters",
+    "https://api.greenway.sk/api/location/{id}"
+  ],
+  "connector_count": 3122,
+  "station_count": 1398,
+  "last_updated_utc": "2026-12-25T21:48:08Z",
+  "schema_version": 1
+}

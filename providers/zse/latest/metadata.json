@@ -1,0 +1,16 @@
+{
+  "provider": "zse",
+  "display_name": "ZSE Drive",
+  "country": [
+    "SK"
+  ],
+  "source_type": "api+pdf",
+  "source_urls": [
+    "https://zsedrive.sk/mapa",
+    "https://zsedrive.sk/api/v4.8/stations/{id}"
+  ],
+  "connector_count": 3028,
+  "station_count": 2090,
+  "last_updated_utc": "2026-12-25T21:48:07Z",
+  "schema_version": 1
+}

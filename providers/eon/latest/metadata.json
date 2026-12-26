@@ -1,0 +1,55 @@
+{
+  "provider": "eon",
+  "display_name": "E.ON Drive",
+  "country": [
+    "AT",
+    "CZ",
+    "DE",
+    "DK",
+    "GB",
+    "HU",
+    "IT",
+    "JV-SE",
+    "NL",
+    "PL",
+    "RO",
+    "SE"
+  ],
+  "source_type": "edri_api + eon_drive_cz_app_pricelist",
+  "source_urls": [
+    "https://www.edri.com/api/stations",
+    "E.ON Drive app – Ceník dobíjení (CZ, Kč/kWh, den/noc, registrovaný/neregistrovaný)"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "E.ON_Drive_CZ_tariff"
+  ],
+  "exchange_rate": {
+    "czk_per_eur": 24.493,
+    "source": "NBS_XML"
+  },
+  "pricing_groups_cz": {
+    "group1_0_100kw": {
+      "reg_day_kc": 9.5,
+      "reg_night_kc": 8.0,
+      "unreg_day_kc": 10.5,
+      "unreg_night_kc": 8.5
+    },
+    "group2_101_200kw": {
+      "reg_day_kc": 13.0,
+      "reg_night_kc": 10.0,
+      "unreg_day_kc": 14.5,
+      "unreg_night_kc": 11.0
+    },
+    "group3_201_400kw": {
+      "reg_day_kc": 16.9,
+      "reg_night_kc": 12.0,
+      "unreg_day_kc": 20.0,
+      "unreg_night_kc": 14.0
+    }
+  },
+  "station_count": 2472,
+  "connector_count": 11637,
+  "last_updated_utc": "2026-12-25T23:21:29.068118+00:00",
+  "schema_version": 1
+}

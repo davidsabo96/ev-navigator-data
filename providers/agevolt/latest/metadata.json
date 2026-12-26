@@ -1,0 +1,16 @@
+{
+  "provider": "agevolt",
+  "display_name": "AgeVolt",
+  "country": [
+    "SK",
+    "CZ"
+  ],
+  "source_type": "ocpi_2.2.1",
+  "source_urls": [
+    "https://api.my.agevolt.com/oicp/ocpi/public/cpo/2.2.1/locations"
+  ],
+  "connector_count": 1236,
+  "station_count": 1108,
+  "last_updated_utc": "2026-12-25T21:48:08Z",
+  "schema_version": 1
+}

@@ -1,0 +1,45 @@
+{
+  "provider": "shell",
+  "display_name": "Shell Recharge",
+  "country": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "FR",
+    "GB",
+    "HU",
+    "LU",
+    "NL",
+    "PL",
+    "SK",
+    "TR"
+  ],
+  "source_type": "shell_geoapp_api",
+  "source_urls": [
+    "https://shellretaillocator.geoapp.me/api/v2/locations/within_bounds",
+    "https://shellretaillocator.geoapp.me/api/v2/locations/{id}"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "Shell_Recharge_GeoApp"
+  ],
+  "exchange_rates_ecb": {
+    "CZK": 24.493,
+    "PLN": 4.4243,
+    "HUF": 365.58,
+    "DKK": 7.4748,
+    "SEK": 11.238,
+    "NOK": 10.664,
+    "CHF": 0.9249,
+    "GBP": 0.83718,
+    "RON": 5.3489
+  },
+  "station_count": 2102,
+  "connector_count": 8952,
+  "last_updated_utc": "2026-12-25T23:30:23.024342+00:00",
+  "schema_version": 1
+}

@@ -1,0 +1,20 @@
+{
+  "provider": "lidl",
+  "display_name": "LIDL Slovakia (Lidl Plus)",
+  "country": [
+    "SK"
+  ],
+  "source_type": "greenway_locations + direct_lidl_plus_pricing",
+  "source_urls": [
+    "https://nearcharger.sk/mapa-test/prevadzkovatel/lidl/",
+    "https://api.greenway.sk/api/location/{id}"
+  ],
+  "currency": "EUR",
+  "pricing_models": [
+    "LIDL_Plus_direct"
+  ],
+  "station_count": 172,
+  "connector_count": 381,
+  "last_updated_utc": "2026-12-25T22:06:35.915108+00:00",
+  "schema_version": 1
+}
