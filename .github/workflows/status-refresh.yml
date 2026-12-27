@@ -1,0 +1,97 @@
+name: Refresh EV Live Status Overlay
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh-status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATA_RELEASE_REPO: ${{ vars.DATA_RELEASE_REPO || 'davidsabo96/ev-navigator-data' }}
+      RELEASE_TAG: status-latest
+      EV_MAP_DIR: .
+      STATUS_OUT_FILE: dist/status/status_latest.json
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --no-cache-dir requests beautifulsoup4
+
+      - name: Run status_refresh.py
+        run: |
+          if [ ! -f "backend/scripts/status_refresh.py" ]; then
+            echo "::error::Missing backend/scripts/status_refresh.py"
+            exit 1
+          fi
+          mkdir -p dist/status
+          python3 backend/scripts/status_refresh.py
+          if [ -f "status_latest.json" ] && [ ! -f "$STATUS_OUT_FILE" ]; then
+            cp status_latest.json "$STATUS_OUT_FILE"
+          fi
+          test -s "$STATUS_OUT_FILE"
+          ls -lh "$STATUS_OUT_FILE"
+
+      - name: Validate status_latest.json
+        run: |
+          python3 -c '
+          import json
+          p = "dist/status/status_latest.json"
+          d = json.load(open(p, encoding="utf-8"))
+          assert "providers" in d and isinstance(d["providers"], dict), "Missing providers object"
+          total = sum(len((v or {}).get("stations") or {}) for v in d["providers"].values())
+          print("Validated status_latest.json | generated_at={} | providers={} | stations={}".format(
+              d.get("generated_at_utc"), len(d["providers"]), total
+          ))
+          '
+
+      - name: Publish rolling status-latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.DATA_RELEASE_TOKEN || github.token }}
+          HAS_CUSTOM_TOKEN: ${{ secrets.DATA_RELEASE_TOKEN != '' }}
+        shell: bash
+        run: |
+          if [ "$DATA_RELEASE_REPO" != "${{ github.repository }}" ] && [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
+            echo "::error::DATA_RELEASE_REPO points to '$DATA_RELEASE_REPO'; add DATA_RELEASE_TOKEN secret with Contents Read/Write."
+            exit 1
+          fi
+          TITLE="EV Navigator Live Status Overlay"
+          NOTES="$(python3 -c '
+          import json
+          d = json.load(open("dist/status/status_latest.json", encoding="utf-8"))
+          total = sum(len((v or {}).get("stations") or {}) for v in d.get("providers", {}).values())
+          print("Updated:", d.get("generated_at_utc"))
+          print("TTL:", d.get("ttl_seconds", 900), "s")
+          print("Providers:", len(d.get("providers", {})))
+          print("Stations:", format(total, ","))
+          errs = d.get("errors") or []
+          if errs:
+              print("Errors:", len(errs))
+          ')"
+          if gh release view "$RELEASE_TAG" --repo "$DATA_RELEASE_REPO" > /dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$STATUS_OUT_FILE" --clobber --repo "$DATA_RELEASE_REPO"
+            gh release edit "$RELEASE_TAG" --title "$TITLE" --notes "$NOTES" --repo "$DATA_RELEASE_REPO"
+          else
+            gh release create "$RELEASE_TAG" "$STATUS_OUT_FILE" \
+              --repo "$DATA_RELEASE_REPO" --title "$TITLE" --notes "$NOTES"
+          fi
+          {
+            echo "### Live Status Published"
+            echo "URL: \`https://github.com/${DATA_RELEASE_REPO}/releases/download/${RELEASE_TAG}/status_latest.json\`"
+          } >> "$GITHUB_STEP_SUMMARY"
